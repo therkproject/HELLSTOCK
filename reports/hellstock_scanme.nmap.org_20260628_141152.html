@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HellStock — Security Assessment Report</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+                background: #0a0a0f; color: #e0e0e0; line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .header { background: linear-gradient(135deg, #1a0000, #3d0000);
+                   color: #ff4444; padding: 40px; border-radius: 12px; margin-bottom: 24px;
+                   border: 1px solid #661111; }
+        .header h1 { font-size: 28px; margin-bottom: 8px; color: #ff6666; }
+        .header .meta { opacity: 0.9; font-size: 14px; color: #cc8888; }
+        .risk-meter { text-align: center; padding: 20px; margin-bottom: 24px;
+                       background: #111118; border-radius: 8px; border: 1px solid #222; }
+        .risk-score { font-size: 48px; font-weight: bold; }
+        .risk-label { font-size: 18px; margin-top: 4px; }
+        .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                         gap: 16px; margin-bottom: 24px; }
+        .stat-card { background: #111118; padding: 20px; border-radius: 8px;
+                      border: 1px solid #222; text-align: center; }
+        .stat-card .value { font-size: 32px; font-weight: bold; color: #fff; }
+        .stat-card .label { color: #888; font-size: 14px; }
+        .severity-badges { text-align: center; margin-bottom: 24px; }
+        .service-card { background: #111118; border-radius: 8px; margin-bottom: 16px;
+                         border: 1px solid #222; overflow: hidden; }
+        .service-header { background: #1a1a24; padding: 12px 16px; font-weight: 600;
+                           display: flex; justify-content: space-between; align-items: center;
+                           color: #ccc; border-bottom: 1px solid #333; }
+        .service-card table { width: 100%; border-collapse: collapse; }
+        .service-card th { background: #1a1a24; padding: 10px 12px; text-align: left;
+                            font-size: 13px; text-transform: uppercase; color: #888; }
+        .service-card td { padding: 10px 12px; border-bottom: 1px solid #1a1a24;
+                            font-size: 14px; color: #ccc; }
+        .service-card tr:hover td { background: #1a1a24; }
+        .service-card a { color: #ff6666; text-decoration: none; }
+        .service-card a:hover { text-decoration: underline; }
+        .web-findings { background: #111118; border-radius: 8px; padding: 20px; margin-bottom: 24px;
+                         border: 1px solid #222; }
+        .finding { padding: 12px; margin: 8px 0; background: #1a1a24; border-radius: 4px; }
+        .footer { text-align: center; padding: 20px; color: #555; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔥 HellStock — Security Assessment Report</h1>
+            <div class="meta">
+                <strong>Target:</strong> scanme.nmap.org |
+                <strong>Scan Date:</strong> 2026-06-28 14:12:15 |
+                <strong>Services Discovered:</strong> 2
+            </div>
+        </div>
+
+        <div class="risk-meter">
+            <div class="risk-score" style="color:#28a745;">0</div>
+            <div class="risk-label" style="color:#28a745;">Low Risk</div>
+        </div>
+
+        <div class="summary-grid">
+            <div class="stat-card">
+                <div class="value">2</div>
+                <div class="label">Services Scanned</div>
+            </div>
+            <div class="stat-card">
+                <div class="value">0</div>
+                <div class="label">Total CVEs Found</div>
+            </div>
+            <div class="stat-card">
+                <div class="value">0</div>
+                <div class="label">Critical Findings</div>
+            </div>
+            <div class="stat-card">
+                <div class="value">0</div>
+                <div class="label">Web Findings</div>
+            </div>
+        </div>
+
+        <div class="severity-badges">
+            <div style="display:inline-block;background:#dc3545;color:#fff;
+                        padding:8px 16px;margin:4px;border-radius:4px;
+                        font-weight:bold;min-width:80px;text-align:center;">
+                        CRITICAL: 0</div><div style="display:inline-block;background:#fd7e14;color:#fff;
+                        padding:8px 16px;margin:4px;border-radius:4px;
+                        font-weight:bold;min-width:80px;text-align:center;">
+                        HIGH: 0</div><div style="display:inline-block;background:#ffc107;color:#000;
+                        padding:8px 16px;margin:4px;border-radius:4px;
+                        font-weight:bold;min-width:80px;text-align:center;">
+                        MEDIUM: 0</div><div style="display:inline-block;background:#28a745;color:#fff;
+                        padding:8px 16px;margin:4px;border-radius:4px;
+                        font-weight:bold;min-width:80px;text-align:center;">
+                        LOW: 0</div>
+        </div>
+
+        <h2 style="margin-bottom:16px;color:#ff6666;">📋 Service Vulnerability Details</h2>
+        <div class="service-card">
+                <div class="service-header">
+                    <span>45.33.32.156:22/tcp — openssh 6.6.1p1 ubuntu 2ubuntu2.13</span>
+                    <span style="background:#6c757d;color:#fff;padding:4px 12px;border-radius:12px;font-size:12px;">0 CVEs · NONE</span>
+                </div>
+                <p style="color:#6c757d;padding:12px;">No known CVEs matched.</p>
+            </div><div class="service-card">
+                <div class="service-header">
+                    <span>45.33.32.156:80/tcp — apache httpd 2.4.7</span>
+                    <span style="background:#6c757d;color:#fff;padding:4px 12px;border-radius:12px;font-size:12px;">0 CVEs · NONE</span>
+                </div>
+                <p style="color:#6c757d;padding:12px;">No known CVEs matched.</p>
+            </div>
+        
+
+        <div class="footer">
+            Generated by HellStock on 2026-06-28 14:12:15 |
+            Data from NIST National Vulnerability Database (NVD)
+        </div>
+    </div>
+</body>
+</html>

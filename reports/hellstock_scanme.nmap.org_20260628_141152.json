@@ -1,0 +1,39 @@
+{
+  "report_metadata": {
+    "tool": "HellStock",
+    "target": "scanme.nmap.org",
+    "scan_date": "2026-06-28T14:12:15.112666",
+    "services_discovered": 2
+  },
+  "risk_assessment": {
+    "risk_score": 0,
+    "severity_counts": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0,
+      "INFO": 0
+    }
+  },
+  "services": [
+    {
+      "host": "45.33.32.156",
+      "port": 22,
+      "protocol": "tcp",
+      "service": "ssh",
+      "product": "openssh",
+      "version": "6.6.1p1 ubuntu 2ubuntu2.13",
+      "cves": []
+    },
+    {
+      "host": "45.33.32.156",
+      "port": 80,
+      "protocol": "tcp",
+      "service": "http",
+      "product": "apache httpd",
+      "version": "2.4.7",
+      "cves": []
+    }
+  ],
+  "web_findings": []
+}
